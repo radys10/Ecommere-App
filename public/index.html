@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HM - Handmade Shop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/">HM</a>
+  <nav>
+    <button id="btnOrders" hidden>Orders</button>
+    <button id="btnManage" hidden>Manage shop</button>
+    <button id="btnAuth">Sign in</button>
+    <button id="btnCart" class="cartbtn">Cart <span id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Handmade things from Pakistan</h1>
+    <p>HM sells handmade bags, kitchen things and home items made by small makers in Sindh. We deliver across Pakistan and you pay when it arrives.</p>
+  </section>
+
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search products..." aria-label="Search products">
+    <div id="cats" class="cats"></div>
+  </div>
+
+  <section id="grid" class="grid"></section>
+</main>
+
+<footer>HM - student project for a web development course. No real orders are shipped.</footer>
+
+<!-- sign in / sign up popup -->
+<dialog id="authDlg">
+  <form id="authForm" method="dialog">
+    <h2 id="authTitle">Sign in</h2>
+    <label id="nameRow" hidden>Your name <input name="name" autocomplete="name"></label>
+    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+    <p class="err" id="authErr"></p>
+    <div class="row">
+      <button class="primary" id="authGo">Sign in</button>
+      <button type="button" class="link" id="authSwap">New here? Make an account</button>
+    </div>
+    <button type="button" class="x" data-close>Close</button>
+  </form>
+</dialog>
+
+<!-- cart popup -->
+<dialog id="cartDlg" class="drawer">
+  <h2>Your cart</h2>
+  <div id="cartBody"></div>
+  <form id="checkoutForm" hidden>
+    <h3>Delivery details</h3>
+    <label>Full name <input name="name" required></label>
+    <label>Phone <input name="phone" required inputmode="tel"></label>
+    <label>Address <textarea name="address" rows="2" required></textarea></label>
+    <p class="err" id="coErr"></p>
+    <button class="primary wide">Place order (pay on delivery)</button>
+  </form>
+  <button type="button" class="x" data-close>Close</button>
+</dialog>
+
+<!-- orders popup -->
+<dialog id="ordersDlg" class="wide-dlg">
+  <h2 id="ordersTitle">Your orders</h2>
+  <div id="ordersBody"></div>
+  <button type="button" class="x" data-close>Close</button>
+</dialog>
+
+<!-- admin popup: add / edit / delete products -->
+<dialog id="manageDlg" class="wide-dlg">
+  <h2>Manage shop</h2>
+  <form id="prodForm" class="prodform">
+    <input type="hidden" name="id">
+    <label>Name <input name="name" required></label>
+    <label>Category <input name="category" placeholder="Home, Bags, Kitchen..."></label>
+    <label>Price (Rs) <input name="price" type="number" min="0" required></label>
+    <label>In stock <input name="stock" type="number" min="0" required></label>
+    <label>Colour (used if there is no image) <input name="color" type="color" value="#c9902b"></label>
+    <label>Image link (optional) <input name="image"></label>
+    <label class="full">Description <textarea name="description" rows="2"></textarea></label>
+    <div class="row full">
+      <button class="primary" id="prodSave">Add product</button>
+      <button type="button" class="link" id="prodReset" hidden>Cancel editing</button>
+    </div>
+  </form>
+  <div id="manageList"></div>
+  <button type="button" class="x" data-close>Close</button>
+</dialog>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

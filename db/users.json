@@ -1,0 +1,1 @@
+[{"_id":{"$oid":"6b0fedf8d953535f22f4d2cd"},"name":"haseeb","email":"haseeb@gmail.com","password":"$2a$10$A/a.zf4.TjU253WVp67F8ub8iRapC70zn4W8IEJy2zZHnsxnXsAd6","role":"customer","createdAt":{"$date":"2026-12-02T10:07:52.441Z"}}]

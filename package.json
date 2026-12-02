@@ -1,0 +1,7 @@
+{
+  "name": "hm-shop",
+  "version": "1.0.0",
+  "description": "HM - a small ecommerce store (Node + MongoDB, deployed on Vercel)",
+  "scripts": { "seed": "node scripts/seed.js", "dev": "vercel dev" },
+  "dependencies": { "bcryptjs": "2.4.3", "jsonwebtoken": "9.0.2", "mongodb": "6.8.0" }
+}
